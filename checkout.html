@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout - CosmoGlow</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-gray-100">
+  <!-- Navbar -->
+  <nav class="bg-pink-600 text-white p-4 sticky top-0">
+    <div class="container mx-auto flex justify-between items-center">
+      <h1 class="text-2xl font-bold">CosmoGlow</h1>
+      <div>
+        <a href="index.html" class="px-4 hover:underline">Home</a>
+        <a href="cart.html" class="px-4 hover:underline">Cart (<span id="cart-count">0</span>)</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Checkout Section -->
+  <section class="py-12">
+    <div class="container mx-auto">
+      <h2 class="text-3xl font-bold text-center mb-8">Checkout</h2>
+      <div class="bg-white rounded-lg shadow-md p-6 max-w-lg mx-auto">
+        <form action="process_order.php" method="POST">
+          <div class="mb-4">
+            <label for="name" class="block text-gray-700">Full Name</label>
+            <input type="text" id="name" name="name" required>
+          </div>
+          <div class="mb-4">
+            <label for="email" class="block text-gray-700">Email</label>
+            <input type="email" id="email" name="email" required>
+          </div>
+          <div class="mb-4">
+            <label for="address" class="block text-gray-700">Delivery Address</label>
+            <input type="text" id="address" name="address" required>
+          </div>
+          <div class="mb-4">
+            <label for="payment" class="block text-gray-700">Payment Method</label>
+            <select id="payment" name="payment" required>
+              <option value="credit_card">Credit Card</option>
+              <option value="paypal">PayPal</option>
+              <option value="cod">Cash on Delivery</option>
+            </select>
+          </div>
+          <button type="submit" class="bg-pink-600 text-white px-6 py-3 w-full rounded-full hover:bg-pink-700">Place Order</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="bg-pink-600 text-white p-4 text-center">
+    <p>&copy; 2025 CosmoGlow. All rights reserved.</p>
+  </footer>
+
+  <script src="cart.js"></script>
+</body>
+</html>
